@@ -1,0 +1,45 @@
+<jsp:include page="common/header.jsp">
+    <jsp:param name="title" value="Register Founder - Incubator System" />
+</jsp:include>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+    <div class="card p-4 my-4" style="width: 100%; max-width: 480px;">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Founder Registration</h3>
+            <p class="text-muted">Create a new account to incubate your startup</p>
+        </div>
+
+        <c:if test="${not empty requestScope.error}">
+            <div class="alert alert-danger" role="alert">
+                ${requestScope.error}
+            </div>
+        </c:if>
+
+        <form action="${pageContext.request.contextPath}/register" method="post">
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="fullName" name="fullName" required placeholder="e.g. Alice Cooper">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="e.g. alice@domain.com">
+            </div>
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required placeholder="e.g. alice_cooper">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Min 6 characters">
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 mt-2">Register Founder</button>
+        </form>
+
+        <div class="text-center mt-4 border-top pt-3">
+            <p class="mb-0 text-muted">Already have an account?</p>
+            <a href="${pageContext.request.contextPath}/login" class="fw-medium text-decoration-none">Sign In instead</a>
+        </div>
+    </div>
+</div>
+
+<jsp:include page="common/footer.jsp" />
